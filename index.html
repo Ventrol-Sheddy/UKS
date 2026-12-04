@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>World Development Intelligence — Live Data</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div>
+    <div class="eyebrow">WORLD DEVELOPMENT INTELLIGENCE</div>
+    <h1>Global Development Dashboard</h1>
+    <p>Official-source indicators with observation years, source labels, and refresh timestamps.</p>
+  </div>
+
+  <div class="toolbar">
+    <label>
+      Country / region
+      <select id="country"></select>
+    </label>
+
+    <button id="refresh">Refresh live data</button>
+  </div>
+</header>
+
+<main>
+
+  <section class="status">
+    <span id="statusDot" class="dot"></span>
+    <span id="statusText">Loading…</span>
+    <span id="lastUpdated"></span>
+  </section>
+
+  <section class="grid cards" id="headlineCards"></section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Population trend</h2>
+        <p>World Bank indicator: SP.POP.TOTL</p>
+      </div>
+
+      <span id="populationMeta" class="source-badge"></span>
+    </div>
+
+    <canvas id="populationChart" height="110"></canvas>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Development indicators</h2>
+        <p>Latest non-empty observations available from the selected official source.</p>
+      </div>
+    </div>
+
+    <div id="indicatorTable" class="table-wrap"></div>
+  </section>
+
+  <section class="grid two">
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Health data</h2>
+          <p>WHO Global Health Observatory / World Health Data Hub</p>
+        </div>
+
+        <span class="source-badge">WHO</span>
+      </div>
+
+      <div id="healthBox" class="empty">
+        Checking current WHO data services…
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Government revenue</h2>
+          <p>IMF data architecture</p>
+        </div>
+
+        <span class="source-badge">IMF</span>
+      </div>
+
+      <div id="revenueBox" class="empty">
+        Revenue is shown only after an IMF dataset is mapped to the
+        selected country and concept.
+      </div>
+    </section>
+
+  </section>
+
+  <section class="panel">
+
+    <div class="panel-head">
+      <div>
+        <h2>Elections & presidents</h2>
+        <p>
+          Historical and current election information must be tied
+          to an identifiable electoral authority or dataset.
+        </p>
+      </div>
+
+      <span class="source-badge">VERIFIED SOURCES</span>
+    </div>
+
+    <div id="electionsBox" class="empty">
+      Election records are not fabricated. Add an official
+      election-source mapping in the backend for each country
+      before publishing a result as verified.
+    </div>
+
+  </section>
+
+  <section class="panel">
+
+    <div class="panel-head">
+      <div>
+        <h2>Data provenance</h2>
+        <p>
+          Every displayed observation records the publisher,
+          indicator code, observation year and retrieval time.
+        </p>
+      </div>
+    </div>
+
+    <div id="sources"></div>
+
+  </section>
+
+</main>
+
+<footer>
+  <p>
+    Prototype for public-information monitoring.
+    “Live” means fetched from an online source; it does not mean
+    every indicator is updated today.
+  </p>
+</footer>
+
+<script src="index.js"></script>
+
+</body>
+</html>
